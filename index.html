@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Welcome Modal -->
+    <div id="welcomeModal" class="modal">
+        <div class="modal-content">
+            <div class="spider-web"></div>
+            <h1 class="welcome-text">Welcome</h1>
+            <div class="blood-drip"></div>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Left Panel (a) -->
+        <div class="left-panel panel">
+            <div class="profile-section">
+                <div class="profile-image-container">
+                    <img id="profileImage" src="" alt="Profile" class="profile-image">
+                    <div class="image-overlay" id="imageOverlay">
+                        <i class="fas fa-camera"></i>
+                        <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+                
+                <h2 id="profileName" class="profile-name editable-text" contenteditable="false">Your Name</h2>
+                
+                <p id="profileBio" class="profile-bio editable-text" contenteditable="false">Short introduction about yourself...</p>
+                
+                <div class="info-grid">
+                    <div class="info-item">
+                        <i class="fas fa-envelope icon"></i>
+                        <div>
+                            <span class="info-label">Email</span>
+                            <p id="infoEmail" class="info-value editable-text" contenteditable="false">email@example.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-phone icon"></i>
+                        <div>
+                            <span class="info-label">Phone</span>
+                            <p id="infoPhone" class="info-value editable-text" contenteditable="false">+84 123 456 789</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-birthday-cake icon"></i>
+                        <div>
+                            <span class="info-label">Birthday</span>
+                            <p id="infoBirthday" class="info-value editable-text" contenteditable="false">01/01/2000</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt icon"></i>
+                        <div>
+                            <span class="info-label">Address</span>
+                            <p id="infoAddress" class="info-value editable-text" contenteditable="false">Your Address</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel (A) -->
+        <div class="right-panel panel">
+            <!-- Navigation -->
+            <nav class="navigation">
+                <button class="nav-btn active" data-tab="about">
+                    <i class="fas fa-user"></i>
+                    <span id="navAbout">About</span>
+                </button>
+                <button class="nav-btn" data-tab="resume">
+                    <i class="fas fa-briefcase"></i>
+                    <span id="navResume">Resume</span>
+                </button>
+                <button class="nav-btn" data-tab="contact">
+                    <i class="fas fa-envelope"></i>
+                    <span id="navContact">Contact</span>
+                </button>
+            </nav>
+
+            <!-- Tab Contents -->
+            <div class="tab-content">
+                <!-- About Tab -->
+                <div id="about" class="tab-pane active">
+                    <h2 class="section-title">
+                        <i class="fas fa-user-circle"></i>
+                        <span id="titleAbout">About Me</span>
+                    </h2>
+                    <div class="about-content">
+                        <p id="aboutText" class="editable-text" contenteditable="false">
+                            Write your detailed introduction here. Tell your story, your passions, and what makes you unique...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Resume Tab -->
+                <div id="resume" class="tab-pane">
+                    <h2 class="section-title">
+                        <i class="fas fa-briefcase"></i>
+                        <span id="titleResume">My Resume</span>
+                    </h2>
+                    <div id="resumeItems" class="resume-items">
+                        <!-- Resume items will be loaded here -->
+                    </div>
+                    <button id="addResumeBtn" class="add-item-btn" style="display: none;">
+                        <i class="fas fa-plus"></i>
+                        <span id="btnAddResume">Add New Item</span>
+                    </button>
+                </div>
+
+                <!-- Contact Tab -->
+                <div id="contact" class="tab-pane">
+                    <h2 class="section-title">
+                        <i class="fas fa-paper-plane"></i>
+                        <span id="titleContact">Contact Me</span>
+                    </h2>
+                    <div class="contact-content">
+                        <p id="contactIntro" class="editable-text" contenteditable="false">
+                            Feel free to reach out to me. I'd love to hear from you...
+                        </p>
+                        
+                        <form id="contactForm" class="contact-form">
+                            <div class="form-group">
+                                <label for="fullName">
+                                    <i class="fas fa-user"></i>
+                                    <span id="labelFullName">Full Name</span>
+                                </label>
+                                <input type="text" id="fullName" name="fullName" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="emailAddress">
+                                    <i class="fas fa-envelope"></i>
+                                    <span id="labelEmail">Email Address</span>
+                                </label>
+                                <input type="email" id="emailAddress" name="emailAddress" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">
+                                    <i class="fas fa-comment"></i>
+                                    <span id="labelMessage">Your Message</span>
+                                </label>
+                                <textarea id="message" name="message" rows="6" required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="submit-btn">
+                                <i class="fas fa-paper-plane"></i>
+                                <span id="btnSendMessage">Send Message</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Admin Controls -->
+            <div id="adminControls" class="admin-controls" style="display: none;">
+                <button id="toggleEditMode" class="admin-btn">
+                    <i class="fas fa-edit"></i>
+                    <span id="btnEditMode">Edit Mode: OFF</span>
+                </button>
+                <button id="saveChanges" class="admin-btn save-btn" style="display: none;">
+                    <i class="fas fa-save"></i>
+                    <span id="btnSave">Save Changes</span>
+                </button>
+                <button id="logoutBtn" class="admin-btn logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span id="btnLogout">Logout</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="login-modal" style="display: none;">
+        <div class="login-content">
+            <h2><i class="fas fa-lock"></i> Admin Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="adminPassword">Password</label>
+                    <input type="password" id="adminPassword" required>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </button>
+            </form>
+            <button id="closeLogin" class="close-login">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Resume Item Modal -->
+    <div id="resumeModal" class="resume-modal" style="display: none;">
+        <div class="resume-modal-content">
+            <h2 id="resumeModalTitle">Add Resume Item</h2>
+            <form id="resumeForm">
+                <div class="form-group">
+                    <label for="resumeTitle">Title</label>
+                    <input type="text" id="resumeTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="resumeDate">Date</label>
+                    <input type="text" id="resumeDate" placeholder="e.g., 2020 - 2023" required>
+                </div>
+                <div class="form-group">
+                    <label for="resumeDescription">Description</label>
+                    <textarea id="resumeDescription" rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="resumeImage">Image (Optional)</label>
+                    <input type="file" id="resumeImage" accept="image/*">
+                    <img id="resumeImagePreview" style="display: none; max-width: 200px; margin-top: 10px;">
+                </div>
+                <div class="modal-buttons">
+                    <button type="submit" class="submit-btn">Save</button>
+                    <button type="button" id="closeResumeModal" class="cancel-btn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Detail Modal for Resume Items -->
+    <div id="detailModal" class="detail-modal" style="display: none;">
+        <div class="detail-modal-content">
+            <button class="close-detail"><i class="fas fa-times"></i></button>
+            <div id="detailContent"></div>
+        </div>
+    </div>
+
+    <!-- Admin Access Button (Hidden) -->
+    <div class="admin-access" title="Admin Access">
+        <i class="fas fa-crown"></i>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

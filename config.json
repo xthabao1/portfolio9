@@ -1,0 +1,39 @@
+{
+  "site": {
+    "title": "Dark Portfolio",
+    "description": "Professional portfolio with dark theme",
+    "author": "Your Name"
+  },
+  "server": {
+    "backend_host": "localhost",
+    "backend_port": 5000,
+    "frontend_port": 8000
+  },
+  "admin": {
+    "password": "admin123",
+    "note": "Change this password in app.py file"
+  },
+  "email": {
+    "recipient": "xthavan@gmail.com",
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "note": "Configure SMTP settings in app.py send_email() function"
+  },
+  "theme": {
+    "colors": {
+      "bg_dark": "#0a0a0a",
+      "bg_panel": "#1a1a1a",
+      "primary_purple": "#8b2fc9",
+      "accent_purple": "#b24cf5",
+      "blood_red": "#8b0000",
+      "text_light": "#e0e0e0",
+      "text_dim": "#888888"
+    },
+    "font": "Roboto"
+  },
+  "animations": {
+    "welcome_modal_duration": 2000,
+    "transition_duration": 300,
+    "hover_scale": 1.05
+  }
+}
